@@ -1,0 +1,40 @@
+﻿@model To_do_list.Models.TodoItem
+
+@{
+    ViewData["Title"] = "Edit Task";
+}
+
+<h2>Edit Task</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group">
+        <label asp-for="Task" class="control-label">Task</label>
+        <input asp-for="Task" class="form-control" />
+        <span asp-validation-for="Task" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="TimeFrame" class="control-label">Time Frame</label>
+        <input asp-for="TimeFrame" type="datetime-local" class="form-control"
+               typeof="datetime-local"/>
+        <span asp-validation-for="TimeFrame" class="text-danger"></span>
+    </div>
+    <div class="form-group form-check">
+        <input asp-for="Status" class="form-check-input" type="checkbox" />
+        <label asp-for="Status" class="form-check-label">Completed</label>
+    </div>
+
+
+
+
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
